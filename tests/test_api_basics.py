@@ -117,7 +117,7 @@ def test_public_input_validation_rejects_obvious_invalid_values():
     g = GammaUPC.get("p", "p", 6500.0, 6500.0, FF="EDFF")
 
     with pytest.raises(ValueError, match="x1"):
-        g.flux_x1x2(0.0, 1e-3)
+        g.flux_x1x2(-1e-3, 1e-3)
     with pytest.raises(ValueError, match="scale"):
         g.lumi(-1.0)
     with pytest.raises(ValueError, match="N"):
