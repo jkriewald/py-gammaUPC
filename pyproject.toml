@@ -1,0 +1,66 @@
+[build-system]
+requires = [
+  "meson-python>=0.15",
+  "numpy>=1.26",
+  "ninja"
+]
+build-backend = "mesonpy"
+
+[project]
+name = "gammaupc"
+version = "1.0.0"
+description = "Python bindings for gamma-UPC"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [
+  { name = "py-gammaUPC contributors" },
+]
+keywords = [
+  "gamma-upc",
+  "ultraperipheral collisions",
+  "photon flux",
+  "particle physics",
+  "fortran",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Fortran",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+  "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8,<9",
+]
+examples = [
+  "ipykernel",
+  "jupyter",
+  "matplotlib",
+]
+dev = [
+  "ipykernel",
+  "jupyter",
+  "matplotlib",
+  "pytest>=8,<9",
+]
+
+[project.urls]
+Homepage = "https://www.lpthe.jussieu.fr/~hshao/gammaupc.html"
+Repository = "https://github.com/jkriewald/py-gammaUPC"
+Issues = "https://github.com/jkriewald/py-gammaUPC/issues"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.meson-python]

@@ -1,0 +1,419 @@
+python module _gammaupc
+    interface
+        module gamupc_api
+
+
+            subroutine gamupc_get_nuclear_info(name,A,Z,R,aa,w)
+                character(len=7) intent(in) :: name
+                real*8 intent(out) :: A
+                real*8 intent(out) :: Z
+                real*8 intent(out) :: R
+                real*8 intent(out) :: aa
+                real*8 intent(out) :: w
+            end subroutine gamupc_get_nuclear_info
+
+            subroutine gamupc_set_charge_formfactor(flag)
+                logical intent(in) :: flag
+            end subroutine gamupc_set_charge_formfactor
+
+            subroutine gamupc_set_alphaem_elasticphoton(alphaem)
+                real*8 intent(in) :: alphaem
+            end subroutine gamupc_set_alphaem_elasticphoton
+
+            subroutine gamupc_set_neutron_tagging(tag1,tag2,conj_sum,sigma)
+                integer intent(in) :: tag1
+                integer intent(in) :: tag2
+                logical intent(in) :: conj_sum
+                real*8 intent(in) :: sigma
+            end subroutine gamupc_set_neutron_tagging
+
+            subroutine gamupc_set_glauber_mc(flag)
+                logical intent(in) :: flag
+            end gamupc_set_glauber_mc
+
+            subroutine gamupc_set_proton_FF_correction(flag)
+                logical intent(in) :: flag
+            end gamupc_set_proton_FF_correction
+
+            subroutine gamupc_set_beams(ebeam1, ebeam2, a1, z1, a2, z2)
+                real*8 intent(in) :: ebeam1
+                real*8 intent(in) :: ebeam2
+                integer intent(in) :: a1
+                integer intent(in) :: z1
+                integer intent(in) :: a2
+                integer intent(in) :: z2
+            end subroutine gamupc_set_beams
+
+            subroutine gamupc_get_beams(ebeam1, ebeam2, a1, z1, a2, z2)
+                real*8 intent(out) :: ebeam1
+                real*8 intent(out) :: ebeam2
+                integer intent(out) :: a1
+                integer intent(out) :: z1
+                integer intent(out) :: a2
+                integer intent(out) :: z2
+            end subroutine gamupc_get_beams
+
+            function gamupc_flux_pp(x1, x2, force_pnohad1) result(res)
+                real*8 intent(in) :: x1
+                real*8 intent(in) :: x2
+                logical intent(in) :: force_pnohad1
+                real*8 :: res
+            end function gamupc_flux_pp
+
+            subroutine gamupc_flux_pp_vec(n, x1, x2, force_pnohad1, out)
+                integer intent(in), depend(x1) :: n = len(x1)
+                real*8 intent(in), dimension(n) :: x1
+                real*8 intent(in), dimension(n), depend(n) :: x2
+                logical intent(in) :: force_pnohad1
+                real*8 intent(out), dimension(n), depend(n) :: out
+            end subroutine gamupc_flux_pp_vec
+
+            function gamupc_flux_pa_hardsphere(x1, x2, force_pnohad1) result(res)
+                real*8 intent(in) :: x1
+                real*8 intent(in) :: x2
+                logical intent(in) :: force_pnohad1
+                real*8 :: res
+            end function gamupc_flux_pa_hardsphere
+
+            subroutine gamupc_flux_pa_hardsphere_vec(n, x1, x2, force_pnohad1, out)
+                integer intent(in), depend(x1) :: n = len(x1)
+                real*8 intent(in), dimension(n) :: x1
+                real*8 intent(in), dimension(n), depend(n) :: x2
+                logical intent(in) :: force_pnohad1
+                real*8 intent(out), dimension(n), depend(n) :: out
+            end subroutine gamupc_flux_pa_hardsphere_vec
+
+            function gamupc_flux_pa_woodssaxon(x1, x2, force_pnohad1) result(res)
+                real*8 intent(in) :: x1
+                real*8 intent(in) :: x2
+                logical intent(in) :: force_pnohad1
+                real*8 :: res
+            end function gamupc_flux_pa_woodssaxon
+
+            subroutine gamupc_flux_pa_woodssaxon_vec(n, x1, x2, force_pnohad1, out)
+                integer intent(in), depend(x1) :: n = len(x1)
+                real*8 intent(in), dimension(n) :: x1
+                real*8 intent(in), dimension(n), depend(n) :: x2
+                logical intent(in) :: force_pnohad1
+                real*8 intent(out), dimension(n), depend(n) :: out
+            end subroutine gamupc_flux_pa_woodssaxon_vec
+
+
+            function gamupc_flux_ab_hardsphere(x1, x2, force_pnohad1) result(res)
+                real*8 intent(in) :: x1
+                real*8 intent(in) :: x2
+                logical intent(in) :: force_pnohad1
+                real*8 :: res
+            end function gamupc_flux_ab_hardsphere
+
+            subroutine gamupc_flux_ab_hardsphere_vec(n, x1, x2, force_pnohad1, out)
+                integer intent(in), depend(x1) :: n = len(x1)
+                real*8 intent(in), dimension(n) :: x1
+                real*8 intent(in), dimension(n), depend(n) :: x2
+                logical intent(in) :: force_pnohad1
+                real*8 intent(out), dimension(n), depend(n) :: out
+            end subroutine gamupc_flux_ab_hardsphere_vec
+
+            function gamupc_flux_ab_woodssaxon(x1, x2, force_pnohad1) result(res)
+                real*8 intent(in) :: x1
+                real*8 intent(in) :: x2
+                logical intent(in) :: force_pnohad1
+                real*8 :: res
+            end function gamupc_flux_ab_woodssaxon
+
+            subroutine gamupc_flux_ab_woodssaxon_vec(n, x1, x2, force_pnohad1, out)
+                integer intent(in), depend(x1) :: n = len(x1)
+                real*8 intent(in), dimension(n) :: x1
+                real*8 intent(in), dimension(n), depend(n) :: x2
+                logical intent(in) :: force_pnohad1
+                real*8 intent(out), dimension(n), depend(n) :: out
+            end subroutine gamupc_flux_ab_woodssaxon_vec
+
+            function gamupc_deltab_pp_at_x1x2(x1,x2,force_pnohad1) result(res)
+                real*8 intent(in) :: x1
+                real*8 intent(in) :: x2
+                logical intent(in) :: force_pnohad1
+                real*8 :: res
+            end function gamupc_deltab_pp_at_x1x2
+
+            subroutine gamupc_deltab_pp_at_x1x2_vec(n, x1, x2, force_pnohad1, out)
+                integer intent(in), depend(x1) :: n = len(x1)
+                real*8 intent(in), dimension(n) :: x1
+                real*8 intent(in), dimension(n), depend(n) :: x2
+                logical intent(in) :: force_pnohad1
+                real*8 intent(out), dimension(n), depend(n) :: out
+            end subroutine gamupc_deltab_pp_at_x1x2_vec
+
+            function gamupc_deltab_pa_at_x1x2(x1,x2,force_pnohad1) result(res)
+                real*8 intent(in) :: x1
+                real*8 intent(in) :: x2
+                logical intent(in) :: force_pnohad1
+                real*8 :: res
+            end function gamupc_deltab_pa_at_x1x2
+
+            subroutine gamupc_deltab_pa_at_x1x2_vec(n, x1, x2, force_pnohad1, out)
+                integer intent(in), depend(x1) :: n = len(x1)
+                real*8 intent(in), dimension(n) :: x1
+                real*8 intent(in), dimension(n), depend(n) :: x2
+                logical intent(in) :: force_pnohad1
+                real*8 intent(out), dimension(n), depend(n) :: out
+            end subroutine gamupc_deltab_pa_at_x1x2_vec
+
+            function gamupc_deltab_ab_at_x1x2(x1,x2,force_pnohad1) result(res)
+                real*8 intent(in) :: x1
+                real*8 intent(in) :: x2
+                logical intent(in) :: force_pnohad1
+                real*8 :: res
+            end function gamupc_deltab_ab_at_x1x2
+
+            subroutine gamupc_deltab_ab_at_x1x2_vec(n, x1, x2, force_pnohad1, out)
+                integer intent(in), depend(x1) :: n = len(x1)
+                real*8 intent(in), dimension(n) :: x1
+                real*8 intent(in), dimension(n), depend(n) :: x2
+                logical intent(in) :: force_pnohad1
+                real*8 intent(out), dimension(n), depend(n) :: out
+            end subroutine gamupc_deltab_ab_at_x1x2_vec
+
+            function gamupc_lgammagamma_upc(scale, icoll, iprofile) result(res)
+                real*8 intent(in) :: scale
+                integer intent(in) :: icoll
+                integer intent(in) :: iprofile
+                real*8 :: res
+            end function gamupc_lgammagamma_upc
+
+            subroutine gamupc_lgammagamma_upc_vec(n, scale, icoll, iprofile, out)
+                integer intent(in), depend(scale) :: n = len(scale)
+                real*8 intent(in), dimension(n) :: scale
+                integer intent(in) :: icoll
+                integer intent(in) :: iprofile
+                real*8 intent(out), dimension(n), depend(n) :: out
+            end subroutine gamupc_lgammagamma_upc_vec
+
+            function gamupc_dlgammagammadw_upc(scale, icoll, iprofile) result(res)
+                real*8 intent(in) :: scale
+                integer intent(in) :: icoll
+                integer intent(in) :: iprofile
+                real*8 :: res
+            end function gamupc_dlgammagammadw_upc
+
+            subroutine gamupc_dlgammagammadw_upc_vec(n, scale, icoll, iprofile, out)
+                integer intent(in), depend(scale) :: n = len(scale)
+                real*8 intent(in), dimension(n) :: scale
+                integer intent(in) :: icoll
+                integer intent(in) :: iprofile
+                real*8 intent(out), dimension(n), depend(n) :: out
+            end subroutine gamupc_dlgammagammadw_upc_vec
+
+            function gamupc_deltab_upc_at_w(scale,icoll,iprofile) result(res)
+                real*8 intent(in) :: scale
+                integer intent(in) :: icoll
+                integer intent(in) :: iprofile
+                real*8 :: res
+            end function gamupc_deltab_upc_at_w
+
+            subroutine gamupc_deltab_upc_at_w_vec(n, scale, icoll, iprofile, out)
+                integer intent(in), depend(scale) :: n = len(scale)
+                real*8 intent(in), dimension(n) :: scale
+                integer intent(in) :: icoll
+                integer intent(in) :: iprofile
+                real*8 intent(out), dimension(n), depend(n) :: out
+            end subroutine gamupc_deltab_upc_at_w_vec
+
+            subroutine gamupc_generate_proton_Q2(x, Q2max, Q2)
+                real*8 intent(in) :: x
+                real*8 intent(in) :: Q2max
+                real*8 intent(out) :: Q2 
+            end subroutine gamupc_generate_proton_Q2
+
+            subroutine gamupc_generate_proton_Q2_N(n, x, Q2max, Q2)
+                integer intent(in) :: n
+                real*8 intent(in) :: x
+                real*8 intent(in) :: Q2max
+                real*8 intent(out), dimension(n), depend(n) :: Q2
+            end subroutine gamupc_generate_proton_Q2_N
+
+            subroutine gamupc_generate_proton_Q2_vec(n, x, Q2max, Q2)
+                integer intent(in), depend(x) :: n = len(x)
+                real*8 intent(in), dimension(n) :: x
+                real*8 intent(in) :: Q2max
+                real*8 intent(out), dimension(n), depend(n) :: Q2
+            end subroutine gamupc_generate_proton_Q2_vec
+
+            subroutine gamupc_generate_proton_Q2_N_vec(n, m, x, Q2max, Q2)
+                integer intent(in) :: n 
+                integer intent(in), depend(x) :: m = len(x)
+                real*8 intent(in), dimension(m) :: x
+                real*8 intent(in) :: Q2max 
+                real*8 intent(out), dimension(m,n), depend(m), depend(n) :: Q2
+            end subroutine gamupc_generate_proton_Q2_N_vec
+
+            subroutine gamupc_generate_ion_Q2(ibeam, x, Q2max, RA, aA, wA, Q2)
+                integer intent(in) :: ibeam
+                real*8 intent(in) :: x
+                real*8 intent(in) :: Q2max
+                real*8 intent(in) :: RA
+                real*8 intent(in) :: aA
+                real*8 intent(in) :: wA
+                real*8 intent(out) :: Q2
+            end subroutine gamupc_generate_ion_Q2
+
+            subroutine gamupc_generate_ion_Q2_N(n, ibeam, x, Q2max, RA, aA, wA, Q2)
+                integer intent(in) :: n
+                integer intent(in) :: ibeam
+                real*8 intent(in) :: x
+                real*8 intent(in) :: Q2max
+                real*8 intent(in) :: RA
+                real*8 intent(in) :: aA
+                real*8 intent(in) :: wA
+                real*8 intent(out), dimension(n), depend(n) :: Q2
+            end subroutine gamupc_generate_ion_Q2_N
+
+            subroutine  gamupc_generate_ion_Q2_vec(n, ibeam, x, Q2max, RA, aA, wA, Q2)
+                integer intent(in), depend(x) :: n = len(x)
+                integer intent(in) :: ibeam
+                real*8 intent(in), dimension(n) :: x
+                real*8 intent(in) :: Q2max
+                real*8 intent(in) :: RA
+                real*8 intent(in) :: aA
+                real*8 intent(in) :: wA
+                real*8 intent(out), dimension(n), depend(n) :: Q2
+            end subroutine gamupc_generate_ion_Q2_vec
+
+            subroutine gamupc_generate_ion_Q2_N_vec(n, m, ibeam, x, Q2max, RA, aA, wA, Q2)
+                integer intent(in) :: n 
+                integer intent(in), depend(x) :: m = len(x)
+                integer intent(in) :: ibeam
+                real*8 intent(in), dimension(m) :: x
+                real*8 intent(in) :: Q2max 
+                real*8 intent(in) :: RA
+                real*8 intent(in) :: aA
+                real*8 intent(in) :: wA
+                real*8 intent(out), dimension(m,n), depend(m), depend(n) :: Q2
+            end subroutine gamupc_generate_ion_Q2_N_vec
+
+            function gamupc_pnd_proton_edff(b, Ega, Ebeam)
+                real*8 intent(in) :: b
+                real*8 intent(in) :: Ega
+                real*8 intent(in) :: Ebeam
+                real*8 :: gamupc_pnd_proton_edff
+            end function gamupc_pnd_proton_edff
+
+            subroutine gamupc_pnd_proton_edff_vec(n, b, Ega, Ebeam, out)
+                integer intent(in), depend(b) :: n = len(b)
+                real*8 intent(in), dimension(n) :: b
+                real*8 intent(in) :: Ega
+                real*8 intent(in) :: Ebeam
+                real*8 intent(out), dimension(n), depend(n) :: out
+            end subroutine gamupc_pnd_proton_edff_vec
+
+            function gamupc_pnd_proton_chff(b, Ega, Ebeam, corr)
+                real*8 intent(in) :: b
+                real*8 intent(in) :: Ega
+                real*8 intent(in) :: Ebeam
+                logical intent(in) :: corr
+                real*8 :: gamupc_pnd_proton_chff
+            end function gamupc_pnd_proton_chff
+
+            subroutine gamupc_pnd_proton_chff_vec(n, b, Ega, Ebeam, corr, out)
+                integer intent(in), depend(b) :: n = len(b)
+                real*8 intent(in), dimension(n) :: b
+                real*8 intent(in) :: Ega
+                real*8 intent(in) :: Ebeam
+                logical intent(in) :: corr
+                real*8 intent(out), dimension(n), depend(n) :: out
+            end subroutine gamupc_pnd_proton_chff_vec
+
+            function gamupc_pnd_ion_chff(b, Ega, Ebeam, RR, w, aa, ibeam)
+                real*8 intent(in) :: b
+                real*8 intent(in) :: Ega
+                real*8 intent(in) :: Ebeam
+                real*8 intent(in) :: RR
+                real*8 intent(in) :: w
+                real*8 intent(in) :: aa
+                integer intent(in) :: ibeam
+                real*8 :: gamupc_pnd_ion_chff
+            end function gamupc_pnd_ion_chff
+
+            subroutine gamupc_pnd_ion_chff_vec(n, b, Ega, Ebeam, RR, w, aa, ibeam, out)
+                integer intent(in), depend(b) :: n = len(b)
+                real*8 intent(in), dimension(n) :: b
+                real*8 intent(in) :: Ega
+                real*8 intent(in) :: Ebeam
+                real*8 intent(in) :: RR
+                real*8 intent(in) :: w
+                real*8 intent(in) :: aa
+                integer intent(in) :: ibeam
+                real*8 intent(out), dimension(n), depend(n) :: out
+            end subroutine gamupc_pnd_ion_chff_vec
+
+            function gamupc_pflux_proton_EDFF(x, Ebeam)
+                real*8 intent(in) :: x
+                real*8 intent(in) :: Ebeam
+                real*8 :: gamupc_pflux_proton_EDFF
+            end function gamupc_pflux_proton_EDFF
+
+            subroutine gamupc_pflux_proton_EDFF_vec(n, x, Ebeam, out)
+                integer intent(in), depend(x) :: n = len(x)
+                real*8 intent(in), dimension(n) :: x
+                real*8 intent(in) :: Ebeam
+                real*8 intent(out), dimension(n), depend(n) :: out
+            end subroutine gamupc_pflux_proton_EDFF_vec
+
+            function gamupc_pflux_proton_ChFF(x, Ebeam, corr)
+                real*8 intent(in) :: x
+                real*8 intent(in) :: Ebeam
+                logical intent(in) :: corr
+                real*8 :: gamupc_pflux_proton_ChFF
+            end function gamupc_pflux_proton_ChFF
+
+            subroutine gamupc_pflux_proton_ChFF_vec(n, x, Ebeam, corr, out)
+                integer intent(in), depend(x) :: n = len(x)
+                real*8 intent(in), dimension(n) :: x
+                real*8 intent(in) :: Ebeam
+                logical intent(in) :: corr
+                real*8 intent(out), dimension(n), depend(n) :: out
+            end subroutine gamupc_pflux_proton_ChFF_vec
+
+            function gamupc_pflux_ion_EDFF(x, Ebeam, Z, RA)
+                real*8 intent(in) :: x
+                real*8 intent(in) :: Ebeam
+                real*8 intent(in) :: Z
+                real*8 intent(in) :: RA
+                real*8 :: gamupc_pflux_ion_EDFF
+            end function gamupc_pflux_ion_EDFF
+
+            subroutine gamupc_pflux_ion_EDFF_vec(n, x, Ebeam, Z, RA, out)
+                integer intent(in), depend(x) :: n = len(x)
+                real*8 intent(in), dimension(n) :: x
+                real*8 intent(in) :: Ebeam
+                real*8 intent(in) :: Z
+                real*8 intent(in) :: RA
+                real*8 intent(out), dimension(n), depend(n) :: out
+            end subroutine gamupc_pflux_ion_EDFF_vec
+
+            function gamupc_pflux_ion_ChFF(x, Ebeam, Z, RA, wA, aA, ibeam)
+                real*8 intent(in) :: x
+                real*8 intent(in) :: Ebeam
+                real*8 intent(in) :: Z
+                real*8 intent(in) :: RA
+                real*8 intent(in) :: wA
+                real*8 intent(in) :: aA
+                integer intent(in) :: ibeam
+                real*8 :: gamupc_pflux_ion_ChFF
+            end function gamupc_pflux_ion_ChFF
+
+            subroutine gamupc_pflux_ion_ChFF_vec(n, x, Ebeam, Z, RA, wA, aA, ibeam, out)
+                integer intent(in), depend(x) :: n = len(x)
+                real*8 intent(in), dimension(n) :: x
+                real*8 intent(in) :: Ebeam
+                real*8 intent(in) :: Z
+                real*8 intent(in) :: RA
+                real*8 intent(in) :: wA
+                real*8 intent(in) :: aA
+                integer intent(in) :: ibeam
+                real*8 intent(out), dimension(n), depend(n) :: out
+            end subroutine gamupc_pflux_ion_ChFF_vec
+
+        end module gamupc_api
+    end interface
+end python module _gammaupc

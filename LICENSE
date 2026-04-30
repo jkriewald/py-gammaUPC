@@ -1,0 +1,52 @@
+License notice for py-gammaUPC
+================================
+
+This repository contains two kinds of source code:
+
+1. The Python wrapper, build glue, tests, and examples in this repository.
+2. A vendored copy of the upstream gamma-UPC Fortran source code under
+   fortran/vendor/gammaUPC-1.8/.
+
+The Python wrapper, build glue, tests, and examples are licensed under the MIT
+License below.
+
+The vendored gamma-UPC Fortran source code is by Hua-Sheng Shao and David
+d'Enterria. The upstream source distribution does not include an explicit
+software license. That vendored code is provided here for convenience only and
+is not relicensed by the MIT License below. Users are responsible for ensuring
+that their use of the vendored gamma-UPC code complies with the original
+authors' terms and applicable copyright law.
+
+Please cite the upstream gamma-UPC publication when using this package:
+
+  H.-S. Shao and D. d'Enterria, JHEP 09 (2022) 248
+  https://arxiv.org/abs/2207.03012
+
+
+MIT License
+===========
+
+Copyright (c) 2026 py-gammaUPC contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the Python wrapper software and associated documentation files covered by
+this license (the "Software"), to deal in the Software without restriction,
+including without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+For clarity, this MIT License applies only to the Python wrapper, build glue,
+tests, examples, and other repository files outside the vendored upstream
+gamma-UPC Fortran source code, unless a file explicitly states otherwise.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

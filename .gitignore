@@ -1,0 +1,49 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Build artifacts
+build/
+builddir/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+wheelhouse/
+_skbuild/
+
+# Meson / native build byproducts
+meson-logs/
+meson-private/
+*.o
+*.so
+*.dylib
+*.dll
+*.mod
+
+# Virtual environments
+.venv/
+venv/
+env/
+.env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# Local scratch notebooks
+scratch*.ipynb
+
+# Editors and OS files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
