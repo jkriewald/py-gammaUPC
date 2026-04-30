@@ -194,14 +194,14 @@ with the same options for nuclear modeling as the `flux` method and `scale` can 
 
 ### Cross section calculation
 
-For a subprocess \(\gamma\gamma \to X\) with partonic cross section \(\hat\sigma(\hat s)\),
+For a subprocess $\gamma\gamma \to X$ with partonic cross section $\hat\sigma(\hat s)$,
 the UPC cross section is obtained as
 
-\[
+$$
 \sigma = \int dx_1 dx_2\; \text{flux}(x_1,x_2)\; \hat\sigma(x_1 x_2 s),
-\]
+$$
 
-where \(s = 4 E_1 E_2\).
+where $s = 4 E_1 E_2$.
 
 ## License and Attribution
 
