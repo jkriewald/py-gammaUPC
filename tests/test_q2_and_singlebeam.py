@@ -75,7 +75,7 @@ def test_flux_single_scalar_ion_edff():
 
 
 def test_flux_single_scalar_proton_chff():
-    g = GammaUPC.get("p", "p", 6500.0, 6500.0, FF="ChFF", proton_FF_correction=True)
+    g = GammaUPC.get("p", "p", 6500.0, 6500.0, FF="ChFF")
     f = g.flux_single(1e-3, beam="beam1")
     assert np.isfinite(f)
     assert f >= 0.0
