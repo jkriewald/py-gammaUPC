@@ -43,9 +43,19 @@ jobs:
       - name: Install macOS build dependencies
         if: runner.os == 'macOS'
         run: |
-          brew update
+          export HOMEBREW_NO_AUTO_UPDATE=1
           brew install gcc || true
-          gfortran --version
+          gcc_prefix="$(brew --prefix gcc)"
+          gfortran_bin="$(find "$gcc_prefix/bin" -name 'gfortran*' -type f | sort -V | tail -n 1)"
+          if [ -z "$gfortran_bin" ]; then
+            echo "Could not find Homebrew gfortran under $gcc_prefix/bin" >&2
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/gfortran-bin"
+          ln -sf "$gfortran_bin" "$RUNNER_TEMP/gfortran-bin/gfortran"
+          echo "$RUNNER_TEMP/gfortran-bin" >> "$GITHUB_PATH"
+          echo "FC=$gfortran_bin" >> "$GITHUB_ENV"
+          "$gfortran_bin" --version
 
       - name: Install package and test dependencies
         run: |
